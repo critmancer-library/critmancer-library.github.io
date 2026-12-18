@@ -209,16 +209,16 @@ footer a{color:var(--soft)}
 <script>
 {
 const RECS=[
- {g:"Kingdoms of Amalur: Re-Reckoning",ig:"reel/DhFVZh-y9NB",yt:"9cQ4x-lBS-g",c:"co28og",col:"#74504e",h:"A forgotten masterpiece that never got the love it deserved",d:"2026-12-18",w:"The combat, the world and the lore, with nice quests and a good story.",f:"Fans of fast, combo-heavy fantasy RPGs.",a:"Fable Anniversary, Dragon's Dogma 2"},
+ {g:"Kingdoms of Amalur: Re-Reckoning",tk:"photo/7720559299239365910",ig:"reel/DhFVZh-y9NB",yt:"9cQ4x-lBS-g",c:"co28og",col:"#74504e",h:"A forgotten masterpiece that never got the love it deserved",d:"2026-12-18",w:"The combat, the world and the lore, with nice quests and a good story.",f:"Fans of fast, combo-heavy fantasy RPGs.",a:"Fable Anniversary, Dragon's Dogma 2"},
  {g:"Grim Fandango Remastered",ig:"reel/DhASlJNIt3R",yt:"OahSRF5y2I0",c:"co27pj",col:"#7e5f38",h:"In Grim Fandango, death has never been so much fun",d:"2026-12-15",w:"The best humour and story of the point-and-click era.",f:"Everyone, especially golden-era adventure fans. Only skip it if adventure games aren't your thing."},
  {g:"Mina the Hollower",ig:"reel/Dg61Ql0IZTa",yt:"NvLW6wdeYOA",c:"co4g15",col:"#8a313f",h:"From the makers of Shovel Knight",d:"2026-12-13",w:"The price, and the way it plays like a retro soulslike, with pixel graphics.",f:"Anyone who grew up on Game Boy Zelda and wants fights that bite back. It is tough, but the accessibility options let you soften it.",a:"Death's Door, Tunic"},
  {g:"Phoenix Wright: Ace Attorney Trilogy",ig:"reel/DgryuM0thaL",yt:"pqKqhV9KENg",c:"coa7iv",col:"#6b5472",h:"Love detective games? Play Phoenix Wright",d:"2026-12-08",w:"The humour is excellent, the cases are interesting and the gameplay is one of a kind. You take the position of a lawyer and cross-examine evidence and testimonies to get to the bottom of every case.",f:"Anyone who loves a good mystery and a good laugh. There's a lot of reading and no combat, so play it like a detective series: one case at a time.",a:"The Great Ace Attorney Chronicles, Danganronpa: Trigger Happy Havoc"},
  {g:"Tainted Grail: The Fall of Avalon",ig:"reel/Dge29yPtxvU",yt:"34TByFb5D-c",c:"co65pk",col:"#822b15",h:"My pick for your next dark fantasy RPG",d:"2026-12-03",w:"The world hooked me first, and the quests kept me there. Then the builds: I've respecced again and again. The skills, the choices, that Elder Scrolls feeling. It's all here.",a:"The Elder Scrolls IV: Oblivion Remastered, Kingdom Come: Deliverance II"}
 ];
 const VERD=[
- {g:"Nine Sols",ig:"reel/Dg7WhBho3CH",yt:"wIW06uxjdso",c:"co4l2s",col:"#984f2d",h:"Is the 2D Sekiro worth playing?",d:"2026-12-14"},
+ {g:"Nine Sols",tk:"photo/7719120142919044374",ig:"reel/Dg7WhBho3CH",yt:"wIW06uxjdso",c:"co4l2s",col:"#984f2d",h:"Is the 2D Sekiro worth playing?",d:"2026-12-14"},
  {g:"Professor Layton and the Curious Village",ig:"reel/Dgkc14gtgLJ",yt:"3egoK3bT7Sk",c:"coc6k5",col:"#81592b",h:"Play it or skip it?",d:"2026-12-05"},
- {g:"XCOM: Chimera Squad",ig:"reel/Dghon_8N_KG",yt:"O-UDTYJriyU",c:"co2312",col:"#7b3b5f",h:"Play it, wait for a sale, or skip it?",d:"2026-12-04"}
+ {g:"XCOM: Chimera Squad",tk:"video/7715411996103019798",ig:"reel/Dghon_8N_KG",yt:"O-UDTYJriyU",c:"co2312",col:"#7b3b5f",h:"Play it, wait for a sale, or skip it?",d:"2026-12-04"}
 ];
 const TT="https://www.tiktok.com/@critmancer";
 const img=(c,cls)=>c?`<img class="cv${cls?" "+cls:""}" src="covers/${esc(c)}.webp" width="240" height="340" loading="lazy" decoding="async" alt="">`:"";
@@ -303,7 +303,7 @@ function open(id){
  ps.forEach(p=>{if(p.yt)wl.push(`<a class="yt" href="${YT(p.yt)}">▶ ${ps.length>1?"Part "+p.part+" on YouTube":"Watch on YouTube"}</a>`)});
  ps.forEach(p=>{if(p.ig)wl.push(igl(p.ig,ps.length>1,p.part))});
  const TK=v=>"https://www.tiktok.com/@critmancer/"+v.split("/").map(encodeURIComponent).join("/");
- ps.forEach(p=>{if(p.tk)wl.push(`<a class="tk" href="${TK(p.tk)}">${ps.length>1?"Part "+p.part+" on TikTok":p.tk.startsWith("video/")?"Watch on TikTok":"View on TikTok"}</a>`)});
+ ps.forEach(p=>{if(p.tk)wl.push(`<a class="tk" href="${TK(p.tk)}">${ps.length>1?"Part "+p.part+" on TikTok":"View on TikTok"}</a>`)});
  if(!ps.some(p=>p.tk))wl.push(`<a href="https://www.tiktok.com/@critmancer">TikTok</a>`);
  if(!ps.some(p=>p.yt))wl.push(`<a href="https://www.youtube.com/@critmanceryt">YouTube</a>`);
  if(!ps.some(p=>p.ig))wl.push(`<a href="https://www.instagram.com/critmancer">Instagram</a>`);

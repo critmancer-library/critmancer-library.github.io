@@ -66,7 +66,7 @@ def ig_btn(v, label=None):
 
 def tk_btn(v, label=None):
     if not v: return ""
-    return f'<a class="tk" href="https://www.tiktok.com/@critmancer/{E(v)}">{label or ("Watch on TikTok" if v.startswith("video/") else "View on TikTok")}</a>'
+    return f'<a class="tk" href="https://www.tiktok.com/@critmancer/{E(v)}">{label or "View on TikTok"}</a>'
 
 def main():
     for d in ("r", "l", "p"):
