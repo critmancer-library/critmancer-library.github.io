@@ -38,7 +38,7 @@ h1{{margin:0;font-size:26px;line-height:1.2}}.m{{color:#9d9583;font-size:14px;ma
 h2{{font-size:14px;color:#d4af5a;margin:24px 0 4px}}p{{margin:0 0 10px;white-space:pre-line}}
 blockquote{{margin:22px 0 0;padding:12px 14px;border-left:3px solid #d4af5a;background:#15120d;font-style:italic;color:#e8ceaa}}
 ol,ul{{padding-left:26px}}li{{padding:4px 0;border-bottom:1px solid #2a241a}}
-.btns{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}.btns a{{padding:8px 14px;border-radius:18px;border:1px solid #2a241a;text-decoration:none;color:#ece6da;font-size:14px;font-weight:600}}.btns a.yt{{background:#c4302b;border-color:#c4302b}}
+.btns{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}.btns a{{padding:8px 14px;border-radius:18px;border:1px solid #2a241a;text-decoration:none;color:#ece6da;font-size:14px;font-weight:600}}.btns a.yt{{background:#c4302b;border-color:#c4302b}}.btns a.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#c13584}}
 footer{{color:#9d9583;font-size:13px;margin-top:30px}}
 </style></head><body><main>
 <nav><img src="../avatar.webp" alt=""><a href="../">Critmancer <span>Library</span></a></nav>
@@ -60,6 +60,10 @@ def img_tag(c):
 def yt_btn(v, label="▶ Watch on YouTube"):
     return f'<a class="yt" href="https://www.youtube.com/shorts/{E(v)}">{label}</a>' if v else ""
 
+def ig_btn(v, label=None):
+    if not v: return ""
+    return f'<a class="ig" href="https://www.instagram.com/{E(v)}/">{label or ("Watch on Instagram" if v.startswith("reel/") else "View on Instagram")}</a>'
+
 def main():
     for d in ("r", "l", "p"):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
@@ -77,7 +81,7 @@ def main():
               "reviewRating": {"@type": "Rating", "ratingValue": sc(r["s"]), "bestRating": "10", "worstRating": "0"},
               "reviewBody": " ".join(b for _, b in r["sec"])}
         secs += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-        urls.append((write(f'r/{r["id"]}.html', f'{r["t"]} review', desc, cover(r.get("c")), head + secs, yt_btn(r.get("yt")), r["id"]), r["d"]))
+        urls.append((write(f'r/{r["id"]}.html', f'{r["t"]} review', desc, cover(r.get("c")), head + secs, yt_btn(r.get("yt")) + ig_btn(r.get("ig")), r["id"]), r["d"]))
     groups = {}
     for l in json.load(open("lists.json", encoding="utf-8")):
         groups.setdefault(l.get("series") or l["id"], []).append(l)
@@ -95,6 +99,8 @@ def main():
             body += f"<{tag}>" + "".join(f"<li>{E(i)}</li>" for i in p["items"]) + "</ol>"
             if p["hm"]: body += "<h2>Honourable mentions</h2><ul>" + "".join(f"<li>{E(i)}</li>" for i in p["hm"]) + "</ul>"
             btns += yt_btn(p.get("yt"), f'▶ Part {p["part"]} on YouTube' if multi else "▶ Watch on YouTube")
+        for p in ps:
+            btns += ig_btn(p.get("ig"), f'Part {p["part"]} on Instagram' if multi else None)
         items = [i for p in ps for i in p["items"]]
         desc = f"{title}: " + ", ".join(items[:6]) + "…"
         urls.append((write(f"l/{gid}.html", title, desc, cover((ps[0].get("cv") or [None])[0]), body, btns, gid), max(p["d"] for p in ps)))
@@ -105,7 +111,7 @@ def main():
         for n, key in (("Why it got me", "w"), ("Who it's for", "f"), ("If this clicks, also try", "a")):
             if x.get(key): body += f"<h2>{n}</h2><p>{E(x[key])}</p>"
         desc = f'{x["g"]}: Critmancer Recommends. ' + x.get("w", x["h"])
-        urls.append((write(f"p/{pid}.html", f'{x["g"]}: Critmancer Recommends', desc, cover(x.get("c")), body, yt_btn(x.get("yt")), pid), x["d"]))
+        urls.append((write(f"p/{pid}.html", f'{x["g"]}: Critmancer Recommends', desc, cover(x.get("c")), body, yt_btn(x.get("yt")) + ig_btn(x.get("ig")), pid), x["d"]))
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, d in urls: f.write(f"<url><loc>{E(u)}</loc>{'<lastmod>'+d+'</lastmod>' if d else ''}</url>\n")
