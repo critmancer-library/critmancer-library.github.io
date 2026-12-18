@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Critmancer Library</title>
 <meta name="claude:search" content="A public library of Critmancer's video game reviews, Gaming Lists, Recommends picks and 3-slide verdicts in one place. Visitors switch between tabs, search, filter by platform or list type, and open any entry in a side panel. Dark black-and-gold look with a hooded mage avatar, like Letterboxd or Backloggd for one reviewer.">
+<meta name="description" content="Critmancer's video game reviews, Gaming Lists, Recommends and 3-slide verdicts in one place. Scores, full reviews and ranked lists from a gamer playing since 1999.">
+<link rel="canonical" href="https://critmancer-library.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Critmancer Library">
+<meta property="og:title" content="Critmancer Library: game reviews, lists and recommendations">
+<meta property="og:description" content="Every Critmancer review, Gaming List and recommendation in one place.">
+<meta property="og:url" content="https://critmancer-library.github.io/">
+<meta property="og:image" content="https://critmancer-library.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="avatar.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -173,6 +183,11 @@ footer a{color:var(--soft)}
 #dbody li::marker{color:var(--gold);font-weight:700}
 #dbody .note{color:var(--soft);font-size:13px;margin:2px 0 0}
 #dbody .tally{color:var(--gold);font-weight:600}
+.wl{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.wl a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600}
+.wl a:hover{border-color:var(--deep)}
+.wl a.yt{background:#c4302b;border-color:#c4302b;color:#fff}
+.wl a.pg{color:var(--soft)}
 .df{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
 .df button{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
 .df button:hover:not(:disabled){border-color:var(--deep)}
@@ -182,6 +197,7 @@ footer a{color:var(--soft)}
 <div id="scrim"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
  <div class="dh"><div class="bg" id="dbg"></div><div id="dcv"></div><div><h3 id="dt"></h3><div class="m" id="dm"></div><div class="row"><div class="sc" id="ds"></div></div></div><button class="ib" id="dx" aria-label="Close">×</button></div>
+ <div class="wl" id="wl"></div>
  <div id="dbody"></div>
  <div class="df"><button id="dp">Previous</button><span id="dn"></span><button id="dnx">Next</button></div>
 </aside>
@@ -189,15 +205,15 @@ footer a{color:var(--soft)}
 <script>
 {
 const RECS=[
- {g:"Kingdoms of Amalur: Re-Reckoning",c:"co28og",col:"#74504e",h:"A forgotten masterpiece that never got the love it deserved",d:"2026-12-18",w:"The combat, the world and the lore, with nice quests and a good story.",f:"Fans of fast, combo-heavy fantasy RPGs.",a:"Fable Anniversary, Dragon's Dogma 2"},
- {g:"Grim Fandango Remastered",c:"co27pj",col:"#7e5f38",h:"In Grim Fandango, death has never been so much fun",d:"2026-12-15",w:"The best humour and story of the point-and-click era.",f:"Everyone, especially golden-era adventure fans. Only skip it if adventure games aren't your thing."},
- {g:"Mina the Hollower",c:"co4g15",col:"#8a313f",h:"From the makers of Shovel Knight",d:"2026-12-13",w:"The price, and the way it plays like a retro soulslike, with pixel graphics.",f:"Anyone who grew up on Game Boy Zelda and wants fights that bite back. It is tough, but the accessibility options let you soften it.",a:"Death's Door, Tunic"},
- {g:"Phoenix Wright: Ace Attorney Trilogy",c:"coa7iv",col:"#6b5472",h:"Love detective games? Play Phoenix Wright",d:"2026-12-08",w:"The humour is excellent, the cases are interesting and the gameplay is one of a kind. You take the position of a lawyer and cross-examine evidence and testimonies to get to the bottom of every case.",f:"Anyone who loves a good mystery and a good laugh. There's a lot of reading and no combat, so play it like a detective series: one case at a time.",a:"The Great Ace Attorney Chronicles, Danganronpa: Trigger Happy Havoc"},
- {g:"Tainted Grail: The Fall of Avalon",c:"co65pk",col:"#822b15",h:"My pick for your next dark fantasy RPG",d:"2026-12-03",w:"The world hooked me first, and the quests kept me there. Then the builds: I've respecced again and again. The skills, the choices, that Elder Scrolls feeling. It's all here.",a:"The Elder Scrolls IV: Oblivion Remastered, Kingdom Come: Deliverance II"}
+ {g:"Kingdoms of Amalur: Re-Reckoning",yt:"9cQ4x-lBS-g",c:"co28og",col:"#74504e",h:"A forgotten masterpiece that never got the love it deserved",d:"2026-12-18",w:"The combat, the world and the lore, with nice quests and a good story.",f:"Fans of fast, combo-heavy fantasy RPGs.",a:"Fable Anniversary, Dragon's Dogma 2"},
+ {g:"Grim Fandango Remastered",yt:"OahSRF5y2I0",c:"co27pj",col:"#7e5f38",h:"In Grim Fandango, death has never been so much fun",d:"2026-12-15",w:"The best humour and story of the point-and-click era.",f:"Everyone, especially golden-era adventure fans. Only skip it if adventure games aren't your thing."},
+ {g:"Mina the Hollower",yt:"NvLW6wdeYOA",c:"co4g15",col:"#8a313f",h:"From the makers of Shovel Knight",d:"2026-12-13",w:"The price, and the way it plays like a retro soulslike, with pixel graphics.",f:"Anyone who grew up on Game Boy Zelda and wants fights that bite back. It is tough, but the accessibility options let you soften it.",a:"Death's Door, Tunic"},
+ {g:"Phoenix Wright: Ace Attorney Trilogy",yt:"pqKqhV9KENg",c:"coa7iv",col:"#6b5472",h:"Love detective games? Play Phoenix Wright",d:"2026-12-08",w:"The humour is excellent, the cases are interesting and the gameplay is one of a kind. You take the position of a lawyer and cross-examine evidence and testimonies to get to the bottom of every case.",f:"Anyone who loves a good mystery and a good laugh. There's a lot of reading and no combat, so play it like a detective series: one case at a time.",a:"The Great Ace Attorney Chronicles, Danganronpa: Trigger Happy Havoc"},
+ {g:"Tainted Grail: The Fall of Avalon",yt:"34TByFb5D-c",c:"co65pk",col:"#822b15",h:"My pick for your next dark fantasy RPG",d:"2026-12-03",w:"The world hooked me first, and the quests kept me there. Then the builds: I've respecced again and again. The skills, the choices, that Elder Scrolls feeling. It's all here.",a:"The Elder Scrolls IV: Oblivion Remastered, Kingdom Come: Deliverance II"}
 ];
 const VERD=[
- {g:"Nine Sols",c:"co4l2s",col:"#984f2d",h:"Is the 2D Sekiro worth playing?",d:"2026-12-14"},
- {g:"Professor Layton and the Curious Village",c:"coc6k5",col:"#81592b",h:"Play it or skip it?",d:"2026-12-05"},
+ {g:"Nine Sols",yt:"wIW06uxjdso",c:"co4l2s",col:"#984f2d",h:"Is the 2D Sekiro worth playing?",d:"2026-12-14"},
+ {g:"Professor Layton and the Curious Village",yt:"3egoK3bT7Sk",c:"coc6k5",col:"#81592b",h:"Play it or skip it?",d:"2026-12-05"},
  {g:"XCOM: Chimera Squad",h:"Play it, wait for a sale, or skip it?",d:"2026-12-04",r:"xcom-chimera-squad"}
 ];
 const TT="https://www.tiktok.com/@critmancer";
@@ -215,7 +231,7 @@ const CATS=[["all","All"],["play","Games to play"],["boss","Bosses and fights"],
 const TABS={reviews:["Reviews","Every full review I've written. Scores are out of 10."],lists:["Gaming Lists","Every list I've posted, by type. Lists with several parts are kept together."],recommends:["Critmancer Recommends","Hidden gems and older favourites, one game at a time."],verdicts:["3-slide verdicts","Play it, wait for a sale, or skip it."]};
 
 let R=[],LI=[],LG=[],plat="All",lcat="all",tab="reviews",RV=[],LV=[],cur=-1,nav=[];
-const PICKS=RECS.map(x=>({id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,pick:1,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
+const PICKS=RECS.map(x=>({id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,pick:1,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
 const isShort=r=>r.sec.some(s=>s[0]==="Verdict");
 const hay=r=>(r.t+" "+r.p+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:"")).toLowerCase();
 
@@ -247,7 +263,7 @@ function drawLists(){
  $("lgrid").innerHTML=LV.length?LV.map(g=>`<button class="card" data-r="${esc(g.id)}"><span class="stk">${g.cv.map(c=>img(c)).join("")}</span><span><b>${esc(g.t)}</b><span class="m">${g.parts.length>1?g.parts.length+" parts · "+g.items.length+" picks":g.items.length+" picks"} · ${fm(g.d)}</span></span></button>`).join(""):`<p class="empty">No list matches that.</p>`;
 }
 $("recs").innerHTML=PICKS.map(r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="h">${esc(r.hook)}</span><span class="m">${fd(r.d)}</span></span><span class="pill">Pick</span></button>`).join("");
-$("verd").innerHTML=VERD.map(x=>{const inner=`${img(x.c)}<span><b>${esc(x.g)}</b><span class="h">${esc(x.h)}</span><span class="m">${fd(x.d)} · ${x.r?"Read the full review":"Watch on TikTok"}</span></span><span class="pill">3 slides</span>`;return x.r?`<button class="card" data-r="${esc(x.r)}">${inner}</button>`:`<a class="card" href="${TT}">${inner}</a>`}).join("");
+$("verd").innerHTML=VERD.map(x=>{const inner=`${img(x.c)}<span><b>${esc(x.g)}</b><span class="h">${esc(x.h)}</span><span class="m">${fd(x.d)} · ${x.r?"Read the full review":x.yt?"Watch on YouTube":"Watch on TikTok"}</span></span><span class="pill">3 slides</span>`;return x.r?`<button class="card" data-r="${esc(x.r)}">${inner}</button>`:`<a class="card" href="${x.yt?"https://www.youtube.com/shorts/"+encodeURIComponent(x.yt):TT}">${inner}</a>`}).join("");
 
 function setTab(t,push){
  if(!TABS[t])t="reviews"; tab=t;
@@ -275,6 +291,14 @@ function open(id){
  else{ds.className="pill";ds.textContent=r.parts.length>1?r.parts.length+" parts":r.items.length+" picks";$("dm").textContent=`Gaming List ${r.no} · ${r.items.length} picks · ${fd(r.d)}`;
   $("dbody").innerHTML=r.parts.length>1?r.parts.map(p=>`<h4>Part ${p.part}${p.rank?", ranked #"+p.items.length+" to #1":""}</h4><p class="note">${esc(p.t)} · ${fd(p.d)}</p>`+partList(p)).join(""):(r.parts[0].tally?`<p class="lead tally">${esc(r.parts[0].tally)}</p>`:"")+`<h4>${r.parts[0].rank?"Ranked, #"+r.items.length+" to #1":"The picks"}</h4>`+partList(r.parts[0]);}
  $("dt").textContent=r.t;
+ const YT=v=>"https://www.youtube.com/shorts/"+encodeURIComponent(v);
+ let wl=[];
+ if(kind==="lists"){r.parts.forEach(p=>{if(p.yt)wl.push(`<a class="yt" href="${YT(p.yt)}">▶ ${r.parts.length>1?"Part "+p.part+" on YouTube":"Watch on YouTube"}</a>`)})}
+ else if(r.yt)wl.push(`<a class="yt" href="${YT(r.yt)}">▶ Watch on YouTube</a>`);
+ wl.push(`<a href="https://www.tiktok.com/@critmancer">TikTok</a>`,`<a href="https://www.instagram.com/critmancer">Instagram</a>`);
+ const pg=kind==="reviews"?"r/"+r.id+".html":kind==="lists"?"l/"+r.id+".html":"p/"+r.id+".html";
+ wl.push(`<a class="pg" href="${pg}">Page link</a>`);
+ $("wl").innerHTML=wl.join("");
  const cvs=kind==="lists"?r.cv:[r.c].filter(Boolean);
  $("dcv").innerHTML=cvs.length?(kind==="lists"?`<span class="stk">${cvs.map(c=>img(c)).join("")}</span>`:img(cvs[0])):"";
  $("dbg").style.backgroundImage=cvs.length?`url("covers/${cvs[0]}.webp")`:"none";

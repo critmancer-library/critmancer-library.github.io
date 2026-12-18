@@ -11,3 +11,8 @@ Plain static files, no build step:
 - `lists.json`: Gaming Lists
 - `covers/`: game covers (IGDB image id, 240×340 WebP)
 - `avatar.webp`: the Critmancer avatar
+- `r/`, `l/`, `p/`: one page per review, list and Recommends pick, for search engines
+- `sitemap.xml`, `robots.txt`, `og.jpg`: search and link-preview files
+
+After changing `reviews.json`, `lists.json` or the `RECS` list in `index.html`, run
+`python3 tools/build.py` to rebuild the pages and the sitemap, then commit everything.
