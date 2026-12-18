@@ -285,6 +285,12 @@ function find(id){
  return[null];
 }
 const partList=r=>`<${r.rank?"ol reversed":"ol"}>${r.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`+(r.hm.length?`<h4>Honourable mentions</h4><ul>${r.hm.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"");
+// Stats: count each review, list or Recommends opened in the panel under the same path as its own page
+function gc(path,title,n=0){
+ const g=window.goatcounter;
+ if(g&&g.count){try{g.count({path,title,event:false})}catch(e){}return}
+ if(n<20)setTimeout(()=>gc(path,title,n+1),500);
+}
 function open(id){
  const [r,kind]=find(id); if(!r)return false;
  if(kind!==tab&&tab!=="verdicts")setTab(kind,false);
@@ -322,6 +328,7 @@ function open(id){
  $("dbody").scrollTop=0;
  const d=$("drawer"); d.classList.add("on"); d.setAttribute("aria-hidden","false"); $("scrim").classList.add("on"); document.body.style.overflow="hidden";
  if(location.hash!=="#"+r.id)history.replaceState(null,"","#"+r.id);
+ gc("/"+pg,r.t);
  $("dx").focus({preventScroll:true});
  return true;
 }
