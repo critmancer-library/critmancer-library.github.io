@@ -191,6 +191,7 @@ footer a{color:var(--soft)}
 .wl a.yt{background:#c4302b;border-color:#c4302b;color:#fff}
 .wl a.pg{color:var(--soft)}
 .wl a.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#c13584;color:#fff}
+.wl a.tk{background:#000;border-color:#25f4ee;color:#fff;box-shadow:2px 2px 0 #fe2c55}
 .df{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
 .df button{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
 .df button:hover:not(:disabled){border-color:var(--deep)}
@@ -234,7 +235,7 @@ const CATS=[["all","All"],["play","Games to play"],["boss","Bosses and fights"],
 const TABS={reviews:["Reviews","Every full review I've written. Scores are out of 10."],lists:["Gaming Lists","Every list I've posted, by type. Lists with several parts are kept together."],recommends:["Critmancer Recommends","Hidden gems and older favourites, one game at a time."],verdicts:["3-slide verdicts","Play it, wait for a sale, or skip it."]};
 
 let R=[],LI=[],LG=[],plat="All",lcat="all",tab="reviews",RV=[],LV=[],cur=-1,nav=[];
-const PICKS=RECS.map(x=>({id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,pick:1,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
+const PICKS=RECS.map(x=>({id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,pick:1,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
 const isShort=r=>r.sec.some(s=>s[0]==="Verdict");
 const hay=r=>(r.t+" "+r.p+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:"")).toLowerCase();
 
@@ -266,7 +267,7 @@ function drawLists(){
  $("lgrid").innerHTML=LV.length?LV.map(g=>`<button class="card" data-r="${esc(g.id)}"><span class="stk">${g.cv.map(c=>img(c)).join("")}</span><span><b>${esc(g.t)}</b><span class="m">${g.parts.length>1?g.parts.length+" parts · "+g.items.length+" picks":g.items.length+" picks"} · ${fm(g.d)}</span></span></button>`).join(""):`<p class="empty">No list matches that.</p>`;
 }
 $("recs").innerHTML=PICKS.map(r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="h">${esc(r.hook)}</span><span class="m">${fd(r.d)}</span></span><span class="pill">Pick</span></button>`).join("");
-$("verd").innerHTML=VERD.map(x=>{const inner=`${img(x.c)}<span><b>${esc(x.g)}</b><span class="h">${esc(x.h)}</span><span class="m">${fd(x.d)} · ${x.r?"Read the full review":x.yt?"Watch on YouTube":"Watch on TikTok"}</span></span><span class="pill">3 slides</span>`;return x.r?`<button class="card" data-r="${esc(x.r)}">${inner}</button>`:`<a class="card" href="${x.yt?"https://www.youtube.com/shorts/"+encodeURIComponent(x.yt):TT}">${inner}</a>`}).join("");
+$("verd").innerHTML=VERD.map(x=>{const inner=`${img(x.c)}<span><b>${esc(x.g)}</b><span class="h">${esc(x.h)}</span><span class="m">${fd(x.d)} · ${x.r?"Read the full review":x.yt?"Watch on YouTube":x.tk?"View on TikTok":"Watch on TikTok"}</span></span><span class="pill">3 slides</span>`;return x.r?`<button class="card" data-r="${esc(x.r)}">${inner}</button>`:`<a class="card" href="${x.yt?"https://www.youtube.com/shorts/"+encodeURIComponent(x.yt):x.tk?"https://www.tiktok.com/@critmancer/"+x.tk.split("/").map(encodeURIComponent).join("/"):TT}">${inner}</a>`}).join("");
 
 function setTab(t,push){
  if(!TABS[t])t="reviews"; tab=t;
@@ -301,7 +302,9 @@ function open(id){
  const ps=kind==="lists"?r.parts:[r];
  ps.forEach(p=>{if(p.yt)wl.push(`<a class="yt" href="${YT(p.yt)}">▶ ${ps.length>1?"Part "+p.part+" on YouTube":"Watch on YouTube"}</a>`)});
  ps.forEach(p=>{if(p.ig)wl.push(igl(p.ig,ps.length>1,p.part))});
- wl.push(`<a href="https://www.tiktok.com/@critmancer">TikTok</a>`);
+ const TK=v=>"https://www.tiktok.com/@critmancer/"+v.split("/").map(encodeURIComponent).join("/");
+ ps.forEach(p=>{if(p.tk)wl.push(`<a class="tk" href="${TK(p.tk)}">${ps.length>1?"Part "+p.part+" on TikTok":p.tk.startsWith("video/")?"Watch on TikTok":"View on TikTok"}</a>`)});
+ if(!ps.some(p=>p.tk))wl.push(`<a href="https://www.tiktok.com/@critmancer">TikTok</a>`);
  if(!ps.some(p=>p.yt))wl.push(`<a href="https://www.youtube.com/@critmanceryt">YouTube</a>`);
  if(!ps.some(p=>p.ig))wl.push(`<a href="https://www.instagram.com/critmancer">Instagram</a>`);
  const pg=kind==="reviews"?"r/"+r.id+".html":kind==="lists"?"l/"+r.id+".html":"p/"+r.id+".html";
