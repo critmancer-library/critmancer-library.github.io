@@ -300,6 +300,7 @@ function open(id){
  ps.forEach(p=>{if(p.yt)wl.push(`<a class="yt" href="${YT(p.yt)}">▶ ${ps.length>1?"Part "+p.part+" on YouTube":"Watch on YouTube"}</a>`)});
  ps.forEach(p=>{if(p.ig)wl.push(igl(p.ig,ps.length>1,p.part))});
  wl.push(`<a href="https://www.tiktok.com/@critmancer">TikTok</a>`);
+ if(!ps.some(p=>p.yt))wl.push(`<a href="https://www.youtube.com/@critmanceryt">YouTube</a>`);
  if(!ps.some(p=>p.ig))wl.push(`<a href="https://www.instagram.com/critmancer">Instagram</a>`);
  const pg=kind==="reviews"?"r/"+r.id+".html":kind==="lists"?"l/"+r.id+".html":"p/"+r.id+".html";
  wl.push(`<a class="pg" href="${pg}">Page link</a>`);
