@@ -40,7 +40,9 @@ blockquote{{margin:22px 0 0;padding:12px 14px;border-left:3px solid #d4af5a;back
 ol,ul{{padding-left:26px}}li{{padding:4px 0;border-bottom:1px solid #2a241a}}
 .btns{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}.btns a{{padding:8px 14px;border-radius:18px;border:1px solid #2a241a;text-decoration:none;color:#ece6da;font-size:14px;font-weight:600}}.btns a.yt{{background:#c4302b;border-color:#c4302b}}.btns a.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#c13584}}.btns a.tk{{background:#000;border-color:#25f4ee;box-shadow:2px 2px 0 #fe2c55}}
 footer{{color:#9d9583;font-size:13px;margin-top:30px}}
-</style></head><body><main>
+</style>
+<script data-goatcounter="https://critmancer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
 <nav><img src="../avatar.webp" alt=""><a href="../">Critmancer <span>Library</span></a></nav>
 {body}
 <div class="btns">{btns}<a href="../#{anchor}">Open in the Library</a></div>
