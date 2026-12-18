@@ -35,7 +35,7 @@ img.cv{display:block;object-fit:cover;background:#221c12;border-radius:6px}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:#0b0a08d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:#0b0a08;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand img{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold)}
@@ -52,6 +52,8 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g
 nav.tabs small{font-size:12px;font-weight:600;color:var(--soft);background:#221d14;border-radius:9px;padding:1px 7px}
 nav.tabs button[aria-selected=true] small{color:#16120a;background:var(--gold)}
 @media(max-width:640px){.soc{display:none}nav.tabs button{padding:0 9px;font-size:13.5px;gap:5px}}
+@media(max-width:389px){nav.tabs small{display:none}}
+@media(max-width:480px){nav.tabs{gap:0}nav.tabs button{flex:1 1 auto;justify-content:center;padding:0 4px;font-size:13px;gap:4px}nav.tabs small{font-size:10.5px;padding:1px 5px}nav.tabs button{flex-shrink:0}#plats,#lcats{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 </style>
 <header>
  <div class="wrap bar">
@@ -215,7 +217,7 @@ const RECS=[
 const VERD=[
  {g:"Nine Sols",ig:"reel/Dg7WhBho3CH",yt:"wIW06uxjdso",c:"co4l2s",col:"#984f2d",h:"Is the 2D Sekiro worth playing?",d:"2026-12-14"},
  {g:"Professor Layton and the Curious Village",ig:"reel/Dgkc14gtgLJ",yt:"3egoK3bT7Sk",c:"coc6k5",col:"#81592b",h:"Play it or skip it?",d:"2026-12-05"},
- {g:"XCOM: Chimera Squad",h:"Play it, wait for a sale, or skip it?",d:"2026-12-04",r:"xcom-chimera-squad"}
+ {g:"XCOM: Chimera Squad",c:"co2312",col:"#7b3b5f",h:"Play it, wait for a sale, or skip it?",d:"2026-12-04",r:"xcom-chimera-squad"}
 ];
 const TT="https://www.tiktok.com/@critmancer";
 const img=(c,cls)=>c?`<img class="cv${cls?" "+cls:""}" src="covers/${esc(c)}.webp" width="240" height="340" loading="lazy" decoding="async" alt="">`:"";
