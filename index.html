@@ -56,7 +56,7 @@ nav.tabs small{font-size:12px;font-weight:600;color:var(--soft);background:#221d
 nav.tabs button[aria-selected=true] small{color:#16120a;background:var(--gold)}
 @media(max-width:640px){.soc{display:none}nav.tabs button{padding:0 9px;font-size:13.5px;gap:5px}}
 @media(max-width:389px){nav.tabs small{display:none}}
-@media(max-width:480px){nav.tabs{gap:0}nav.tabs button{flex:1 0 auto;justify-content:center;padding:0 4px;font-size:13px;gap:4px}nav.tabs small{font-size:10.5px;padding:1px 5px}.chips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
+@media(max-width:480px){nav.tabs{gap:0}nav.tabs button{flex:1 0 auto;justify-content:center;padding:0 4px;font-size:13px;gap:4px}nav.tabs small{font-size:10.5px;padding:1px 5px}}
 </style>
 <header>
  <div class="wrap bar">
@@ -80,11 +80,9 @@ main{padding-block:20px 40px}
 .search input{width:100%;height:42px;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px 0 40px}
 .search input:focus{border-color:var(--deep);outline:none}
 .search svg{position:absolute;left:13px;top:12px;width:18px;height:18px;stroke:var(--soft);pointer-events:none}
-.rbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.rbar .chips{flex:1;margin:0}
-.rbar select{flex:none;height:34px;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 8px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
-.chips::-webkit-scrollbar{display:none}
+.sub .r{display:flex;align-items:center;gap:8px}
+select.so{height:32px;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .chips button{flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
 .chips button:hover{color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16120a}
@@ -123,6 +121,7 @@ main{padding-block:20px 40px}
 .shelf b{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shelf span{font-size:12px;color:var(--soft)}
 section[hidden]{display:none}
+@media(max-width:640px){.shelf{grid-auto-columns:calc((100% - 16px)/2.5)}}
 </style>
 <main class="wrap">
  <div class="intro">
@@ -141,17 +140,14 @@ section[hidden]{display:none}
   <div class="shelf" id="latest"></div>
   <div class="sub"><h2>Top rated</h2><span>The ones I'd play first</span></div>
   <div class="shelf" id="shelf"></div>
-  <div class="sub"><h2>All reviews</h2><span id="rcount"></span></div>
-  <div class="rbar">
-   <div class="chips" id="plats" role="group" aria-label="Filter by platform"></div>
-   <select id="sort" aria-label="Sort reviews"><option value="new">Newest</option><option value="score">Highest score</option><option value="low">Lowest score</option><option value="az">A to Z</option></select>
-  </div>
+  <div class="sub"><h2>All reviews</h2><div class="r"><span id="rcount"></span><select id="sort" class="so" aria-label="Sort reviews"><option value="new">Newest</option><option value="score">Highest score</option><option value="low">Lowest score</option><option value="az">A to Z</option></select></div></div>
+  <div class="chips" id="plats" role="group" aria-label="Filter by platform"></div>
   <div class="grid" id="grid"><p class="empty">Loading reviews…</p></div>
  </section>
 
  <section id="p-lists" role="tabpanel" aria-labelledby="t-lists" hidden>
+  <div class="sub" style="margin-top:0"><span id="lcount"></span><select id="lsort" class="so" aria-label="Sort lists"><option value="type">By type</option><option value="new">Newest</option></select></div>
   <div class="chips" id="lcats" role="group" aria-label="Filter by list type"></div>
-  <p class="count" id="lcount"></p>
   <div class="grid wide" id="lgrid"></div>
  </section>
 
@@ -215,8 +211,12 @@ footer a{color:var(--soft)}
 .df button:hover:not(:disabled){border-color:var(--deep)}
 .df button:disabled{opacity:.35;cursor:default}
 .df span{color:var(--soft);font-size:12.5px}
+#toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--gold);color:#16120a;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast input{display:block;width:100%;margin-top:6px;padding:6px 8px;border:0;border-radius:6px;font-size:13px;color:#16120a;pointer-events:auto}
 </style>
 <div id="scrim"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
  <div class="dh"><div class="bg" id="dbg"></div><div id="dcv"></div><div><h3 id="dt"></h3><div class="m" id="dm"></div><div class="row"><div class="sc" id="ds"></div></div></div><button class="ib" id="dx" aria-label="Close">×</button></div>
  <div class="wl" id="wl"></div>
@@ -250,7 +250,8 @@ const cls=n=>n>=90?"sc top":n>=80?"sc hi":"sc";
 const short=p=>p.replace("Xbox Series X/S","Xbox Series").replace("PlayStation ","PS").replace("Nintendo ","");
 const fam=p=>/xbox/i.test(p)?"Xbox":/playstation/i.test(p)?"PlayStation":/nintendo/i.test(p)?"Nintendo":p;
 const slug=s=>s.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’‘`]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const idx=s=>{const n=norm(s);return " "+n+" "+n.replace(/ /g,"")+" "};
 const lname=t=>t.replace(/\s*\([^)]*\bPart \d+\)/gi,"").replace(/\s*[,—–-]\s*Part \d+$/i,"").trim();
 const stampCls=v=>!v?"pill":/play/i.test(v)?"pill s-play":/wait|sale/i.test(v)?"pill s-wait":"pill s-skip";
 const CATS=[["all","All"],["play","Games to play"],["boss","Bosses and fights"],["char","Characters"],["moments","Moments and places"],["music","Music"],["events","Awards and events"]];
@@ -259,9 +260,9 @@ const TABS={reviews:["Reviews","Every full review I've written. Scores are out o
 let R=[],LI=[],LG=[],plat="All",lcat="all",tab="reviews",RV=[],LV=[],cur=-1,nav=[],SR=null,pushed=false,opener=null;
 const PICKS=RECS.map(x=>({kind:"recommends",id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
 const VERDS=VERD.map(x=>({kind:"verdicts",id:"verdict-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,hook:x.h,v:x.v,r:x.r,sec:[["Play it if",x.pi],["Skip it if",x.si],["The verdict",x.why]].filter(s=>s[1])}));
-for(const p of PICKS)p._h=norm(p.t+" "+p.hook+" "+p.sec.map(s=>s[1]).join(" ")+" recommends pick");
-for(const v of VERDS)v._h=norm(v.t+" "+v.hook+" "+(v.v||"")+" "+v.sec.map(s=>s[1]).join(" ")+" verdict");
-const hay=r=>norm(r.t+" "+r.p+" "+fam(r.p)+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:""));
+for(const p of PICKS)p._h=idx(p.t+" "+p.hook+" "+p.sec.map(s=>s[1]).join(" ")+" recommends pick");
+for(const v of VERDS)v._h=idx(v.t+" "+v.hook+" "+(v.v||"")+" "+v.sec.map(s=>s[1]).join(" ")+" verdict");
+const hay=r=>idx(r.t+" "+r.p+" "+fam(r.p)+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:""));
 
 const reviewCard=r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="m">${esc(short(r.p))} · ${fm(r.d)}</span></span><span class="${cls(r.s)}">${sc(r.s)}</span></button>`;
 const listCard=g=>`<button class="card" data-r="${esc(g.id)}"><span class="stk">${g.cv.map(c=>img(c)).join("")}</span><span><b>${esc(g.t)}</b>${g.parts.length===1&&!norm(g.hook).startsWith(norm(g.t))?`<span class="h">${esc(g.hook)}</span>`:""}<span class="m">${g.parts.length>1?g.parts.length+" parts · "+g.items.length+" picks":g.items.length+" picks"} · ${fm(g.d)}</span></span></button>`;
@@ -286,11 +287,11 @@ function groupLists(){
  for(const r of LI){const k=r.series||r.id;if(!m.has(k))m.set(k,[]);m.get(k).push(r)}
  LG=[...m.entries()].map(([k,ps])=>{ps.sort((a,b)=>(a.part||0)-(b.part||0));const f=ps[0],multi=ps.length>1;
   const g={kind:"lists",cv:[...new Set(ps.flatMap(p=>p.cv||[]))].slice(0,3),id:multi?"lists-"+k:f.id,t:multi?f.sname:lname(f.topic||f.t),hook:f.t,no:ps.map(p=>p.no).join(" + "),d:ps.map(p=>p.d).sort().pop(),cat:f.cat,o:f.o??99,parts:ps,items:ps.flatMap(p=>p.items),hm:ps.flatMap(p=>p.hm),pids:ps.map(p=>p.id)};
-  g._h=norm(g.t+" "+ps.map(p=>p.t+" "+(p.topic||"")).join(" ")+" "+g.items.join(" ")+" "+g.hm.join(" ")+" list");return g});
+  g._h=idx(g.t+" "+ps.map(p=>p.t+" "+(p.topic||"")).join(" ")+" "+g.items.join(" ")+" "+g.hm.join(" ")+" list");return g});
 }
 function drawLists(){
  const order=Object.fromEntries(CATS.map(([c],i)=>[c,i]));
- LV=LG.filter(g=>lcat==="all"||g.cat===lcat).sort((a,b)=>order[a.cat]-order[b.cat]||a.o-b.o||b.d.localeCompare(a.d));
+ LV=LG.filter(g=>lcat==="all"||g.cat===lcat).sort($("lsort").value==="new"?(a,b)=>b.d.localeCompare(a.d):(a,b)=>order[a.cat]-order[b.cat]||a.o-b.o||b.d.localeCompare(a.d));
  $("lcount").textContent=LV.length===LG.length?`${LG.length} lists`:`${LV.length} of ${LG.length} lists`;
  const cn=Object.fromEntries(CATS.map(([c])=>[c,c==="all"?LG.length:LG.filter(g=>g.cat===c).length]));
  $("lcats").innerHTML=CATS.filter(([c])=>cn[c]).map(([c,n])=>`<button data-c="${c}" aria-pressed="${c===lcat}">${esc(n)}<small>${cn[c]}</small></button>`).join("");
@@ -405,13 +406,22 @@ function route(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(TABS[h]){close(true);setTab(h,false);return}
  const [r]=find(h);
- if(r)open(h,"replace"); else close(true);
+ if(r){open(h,"replace");return}
+ close(true);
+ if(h){history.replaceState(null,"","#"+tab);toast("That link isn't in the Library. Here's everything else.",3500)}
 }
+let tt;
+function toast(html,ms=2400){const t=$("toast");t.innerHTML=html;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),ms)}
 async function share(btn){
  const url=new URL(btn.dataset.share,location.href).href,title=$("dt").textContent+" · Critmancer Library";
- if(navigator.share){try{await navigator.share({title,url})}catch(e){}return}
- try{await navigator.clipboard.writeText(url);btn.textContent="Link copied"}catch(e){location.href=url;return}
- setTimeout(()=>{btn.textContent="Share"},2000);
+ if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+ let ok=false;
+ try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+  const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";$("drawer").appendChild(ta);ta.select();
+  try{ok=document.execCommand("copy")}catch(e2){} ta.remove();
+ }
+ if(ok){btn.textContent="Link copied";toast("Link copied");setTimeout(()=>{btn.textContent="Share"},2000)}
+ else toast(`Copy this link:<input value="${esc(url)}" readonly onfocus="this.select()">`,8000);
 }
 
 $("dx").addEventListener("click",()=>close()); $("scrim").addEventListener("click",()=>close());
@@ -428,7 +438,7 @@ document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tab]");if(t){e.preventDefault();close();if($("q").value){$("q").value="";SR=null}setTab(t.dataset.tab);window.scrollTo({top:0});return}
  const b=e.target.closest("[data-r]");if(b)open(b.dataset.r);
 });
-$("q").addEventListener("input",search); $("sort").addEventListener("change",drawReviews);
+$("q").addEventListener("input",search); $("sort").addEventListener("change",drawReviews); $("lsort").addEventListener("change",drawLists);
 $("plats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;plat=b.dataset.p;for(const x of $("plats").children)x.setAttribute("aria-pressed",x===b);drawReviews()});
 $("lcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lcat=b.dataset.c;drawLists()});
 addEventListener("hashchange",route);
