@@ -243,15 +243,14 @@ def main():
         secs = "".join(f"<h2>{E(n)}</h2><p>{E(b)}</p>" for n, b in r["sec"])
         q = r.get("q")
         if q: secs += f"<blockquote>“{E(q['text'])}”" + (f"<br><small>{E(q['by'])}</small>" if q.get("by") else "") + "</blockquote>"
-        hours = f' · {r["h"]} h played' if r.get("h") else ""
         head = (f'<header>{img_tag(r.get("c"))}<div><h1>{E(r["t"])} review</h1>'
-                f'<div class="m">{E(r["p"])} · {fd(r["d"])}{hours}</div><div class="sc">{sc(r["s"])}/10</div></div></header>')
+                f'<div class="m">{fd(r["d"])} · {E(", ".join(r["p"]))}</div><div class="sc">{sc(r["s"])}/10</div></div></header>')
         desc = f'{r["t"]} review, {sc(r["s"])}/10. ' + (r["sec"][0][1] if r["sec"] else "")
         secs += ld({"@context": "https://schema.org", "@type": "Review", "name": f'{r["t"]} review', "datePublished": r["d"], "url": f'{SITE}/r/{r["id"]}.html',
                     "author": {"@type": "Person", "name": "Critmancer"}, "itemReviewed": {"@type": "VideoGame", "name": r["t"], "gamePlatform": r["p"]},
                     "reviewRating": {"@type": "Rating", "ratingValue": sc(r["s"]), "bestRating": "10", "worstRating": "0"},
                     "reviewBody": " ".join(b for _, b in r["sec"])})
-        im = og(f'og/r/{r["id"]}.jpg', [r.get("c")], "REVIEW · " + r["p"].upper(), r["t"], f'{sc(r["s"])}/10')
+        im = og(f'og/r/{r["id"]}.jpg', [r.get("c")], "REVIEW", r["t"], f'{sc(r["s"])}/10')
         urls.append((write(f'r/{r["id"]}.html', f'{r["t"]} review', desc, im, head + secs, buttons([r]), r["id"]), r["d"]))
     groups = {}
     for l in json.load(open("lists.json", encoding="utf-8")):

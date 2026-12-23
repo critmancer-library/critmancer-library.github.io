@@ -64,7 +64,7 @@ nav.tabs button[aria-selected=true] small{color:#16120a;background:var(--gold)}
   <div class="soc"><a href="https://www.tiktok.com/@critmancer">TikTok</a><a href="https://www.instagram.com/critmancer">Instagram</a><a href="https://www.youtube.com/@critmanceryt">YouTube</a></div>
  </div>
  <div class="wrap"><nav class="tabs" role="tablist" aria-label="Sections">
-  <button role="tab" id="t-reviews" data-tab="reviews" aria-controls="p-reviews" aria-selected="true">Reviews <small id="c-reviews">73</small></button>
+  <button role="tab" id="t-reviews" data-tab="reviews" aria-controls="p-reviews" aria-selected="true">Reviews <small id="c-reviews">74</small></button>
   <button role="tab" id="t-lists" data-tab="lists" aria-controls="p-lists" aria-selected="false">Lists <small id="c-lists">35</small></button>
   <button role="tab" id="t-recommends" data-tab="recommends" aria-controls="p-recommends" aria-selected="false">Recommends <small id="c-recommends">5</small></button>
   <button role="tab" id="t-verdicts" data-tab="verdicts" aria-controls="p-verdicts" aria-selected="false">Verdicts <small id="c-verdicts">3</small></button>
@@ -94,6 +94,7 @@ select.so{height:32px;font-size:13px;color:var(--ink);background:var(--panel);bo
 .card:hover{border-color:var(--deep);background:var(--panel2)}
 .card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3}
 .card .m{display:block;margin-top:2px;color:var(--soft);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .pf{white-space:normal}
 .card .h{display:block;margin-top:2px;color:var(--cream);font-size:12.5px;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;border:1.5px solid #4a4030;font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;color:var(--cream);line-height:1}
 .sc.top{background:var(--gold);border-color:var(--gold);color:#16120a}
@@ -247,8 +248,9 @@ const fd=s=>{const[y,m,d]=s.split("-").map(Number);return `${d} ${MON[m-1]} ${y}
 const fm=s=>{const[y,m]=s.split("-").map(Number);return `${MON[m-1]} ${y}`};
 const sc=n=>(n/10).toFixed(1).replace(/\.0$/,"");
 const cls=n=>n>=90?"sc top":n>=80?"sc hi":"sc";
-const short=p=>p.replace("Xbox Series X/S","Xbox Series").replace("PlayStation ","PS").replace("Nintendo ","");
-const fam=p=>/xbox/i.test(p)?"Xbox":/playstation/i.test(p)?"PlayStation":/nintendo/i.test(p)?"Nintendo":p;
+// r.p is every platform the game is out on, never the one it was played on
+const fam=p=>/xbox/i.test(p)?"Xbox":/playstation/i.test(p)?"PlayStation":/nintendo|wii/i.test(p)?"Nintendo":/ios|android/i.test(p)?"Mobile":p;
+const fams=r=>[...new Set(r.p.map(fam))];
 const slug=s=>s.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’‘`]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const idx=s=>{const n=norm(s);return " "+n+" "+n.replace(/ /g,"")+" "};
@@ -262,21 +264,21 @@ const PICKS=RECS.map(x=>({kind:"recommends",id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.
 const VERDS=VERD.map(x=>({kind:"verdicts",id:"verdict-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,hook:x.h,v:x.v,r:x.r,sec:[["Play it if",x.pi],["Skip it if",x.si],["The verdict",x.why]].filter(s=>s[1])}));
 for(const p of PICKS)p._h=idx(p.t+" "+p.hook+" "+p.sec.map(s=>s[1]).join(" ")+" recommends pick");
 for(const v of VERDS)v._h=idx(v.t+" "+v.hook+" "+(v.v||"")+" "+v.sec.map(s=>s[1]).join(" ")+" verdict");
-const hay=r=>idx(r.t+" "+r.p+" "+fam(r.p)+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:""));
+const hay=r=>idx(r.t+" "+r.p.join(" ")+" "+fams(r).join(" ")+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:""));
 
-const reviewCard=r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="m">${esc(short(r.p))} · ${fm(r.d)}</span></span><span class="${cls(r.s)}">${sc(r.s)}</span></button>`;
+const reviewCard=r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="m">${fm(r.d)}</span><span class="m pf">${esc(fams(r).join(", "))}</span></span><span class="${cls(r.s)}">${sc(r.s)}</span></button>`;
 const listCard=g=>`<button class="card" data-r="${esc(g.id)}"><span class="stk">${g.cv.map(c=>img(c)).join("")}</span><span><b>${esc(g.t)}</b>${g.parts.length===1&&!norm(g.hook).startsWith(norm(g.t))?`<span class="h">${esc(g.hook)}</span>`:""}<span class="m">${g.parts.length>1?g.parts.length+" parts · "+g.items.length+" picks":g.items.length+" picks"} · ${fm(g.d)}</span></span></button>`;
 const pickCard=r=>`<button class="card" data-r="${esc(r.id)}">${img(r.c)}<span><b>${esc(r.t)}</b><span class="h">${esc(r.hook)}</span><span class="m">${fd(r.d)}</span></span><span class="pill">Pick</span></button>`;
 const verdCard=x=>`<button class="card" data-r="${esc(x.id)}">${img(x.c)}<span><b>${esc(x.t)}</b><span class="h">${esc(x.hook)}</span><span class="m">${fd(x.d)}</span></span><span class="${stampCls(x.v)}">${esc(x.v||"3 slides")}</span></button>`;
 
 function drawPlats(){
- const n={};for(const r of R){const f=fam(r.p);n[f]=(n[f]||0)+1}
+ const n={};for(const r of R)for(const f of fams(r))n[f]=(n[f]||0)+1;
  const ps=["All",...Object.keys(n).sort((a,b)=>n[b]-n[a])];
  $("plats").innerHTML=ps.map(p=>`<button data-p="${esc(p)}" aria-pressed="${p===plat}">${esc(p)}<small>${p==="All"?R.length:n[p]}</small></button>`).join("");
 }
 function drawReviews(){
  const s=$("sort").value;
- RV=R.filter(r=>plat==="All"||fam(r.p)===plat);
+ RV=R.filter(r=>plat==="All"||fams(r).includes(plat));
  const by={new:(a,b)=>b.d.localeCompare(a.d),score:(a,b)=>b.s-a.s||b.d.localeCompare(a.d),low:(a,b)=>a.s-b.s||a.t.localeCompare(b.t),az:(a,b)=>a.t.localeCompare(b.t)};
  RV.sort(by[s]);
  $("rcount").textContent=RV.length===R.length?`${R.length} reviews`:`${RV.length} of ${R.length}`;
@@ -349,7 +351,7 @@ function open(id,mode){
  if(!was)opener=document.activeElement;
  if(!SR&&kind!==tab)setTab(kind,false);
  const ds=$("ds");
- if(kind==="reviews"){ds.className=cls(r.s);ds.textContent=sc(r.s);$("dm").textContent=`${r.p} · ${fd(r.d)}${r.h?` · ${r.h} h played`:""}`;
+ if(kind==="reviews"){ds.className=cls(r.s);ds.textContent=sc(r.s);$("dm").textContent=`${fd(r.d)} · ${r.p.join(", ")}`;
   $("dbody").innerHTML=secs(r)+(r.q?`<blockquote>“${esc(r.q.text)}”${r.q.by?`<cite>${esc(r.q.by)}</cite>`:""}</blockquote>`:"");}
  else if(kind==="recommends"){ds.className="pill";ds.textContent="Critmancer Recommends";$("dm").textContent=fd(r.d);
   $("dbody").innerHTML=`<p class="lead">“${esc(r.hook)}”</p>`+secs(r);}
@@ -453,7 +455,7 @@ Promise.allSettled([get("reviews.json"),get("lists.json")]).then(([a,b])=>{
  if(a.status==="fulfilled"){
   R=a.value.map(r=>({...r,kind:"reviews",_h:hay(r)}));
   drawPlats();
-  $("shelf").innerHTML=R.filter(r=>r.s>=95).sort((x,y)=>y.d.localeCompare(x.d)).map(r=>`<button data-r="${esc(r.id)}">${img(r.c)}<span class="badge">${sc(r.s)}</span><b>${esc(r.t)}</b><span>${esc(short(r.p))}</span></button>`).join("");
+  $("shelf").innerHTML=R.filter(r=>r.s>=95).sort((x,y)=>y.d.localeCompare(x.d)).map(r=>`<button data-r="${esc(r.id)}">${img(r.c)}<span class="badge">${sc(r.s)}</span><b>${esc(r.t)}</b><span>${fm(r.d)}</span></button>`).join("");
   $("c-reviews").textContent=R.length; last.push(...R.map(r=>r.d)); drawReviews();
  } else $("grid").innerHTML=`<p class="empty">The reviews couldn't load. Refresh the page to try again.</p>`;
  if(b.status==="fulfilled"){LI=b.value;groupLists();$("c-lists").textContent=LG.length;last.push(...LI.map(r=>r.d));drawLists()}

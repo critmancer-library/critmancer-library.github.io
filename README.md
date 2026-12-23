@@ -7,7 +7,7 @@ Live at https://critmancer-library.github.io
 Plain static files:
 
 - `index.html`: the page, with the `RECS` (Recommends) and `VERD` (3-slide verdicts) lists inside it
-- `reviews.json`: reviews (`h` is hours played, shown in the panel and on the review page)
+- `reviews.json`: reviews (`p` lists every platform the game is out on, never the one it was played on; hours played are not stored or shown)
 - `lists.json`: Gaming Lists. `rank: 1` shows a countdown; `tier: ["F", …, "S"]` labels each pick with its tier
 - `covers/`: game covers (IGDB image id, 240×340 WebP)
 - `fonts/`: Inter and Bebas Neue, served from the site itself (no Google Fonts)
