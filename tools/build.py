@@ -36,8 +36,8 @@ FONTS = """@font-face{{font-family:Inter;font-style:normal;font-weight:100 900;f
 @font-face{{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url({r}fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}}
 @font-face{{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url({r}fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}}"""
 
-CSS = """:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse 900px 420px at 50% -120px,#3a2a0e66,transparent 70%),#0b0a08;color:#ece6da;font:16px/1.65 Inter,system-ui,sans-serif}
+CSS = """:root{color-scheme:dark}*{box-sizing:border-box}html{background:#0b0a08}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 900px 420px at 50% -120px,#3a2a0e66,transparent 70%),#0b0a08;color:#ece6da;font:16px/1.65 Inter,system-ui,sans-serif}
 main{max-width:720px;margin:0 auto;padding:20px 18px 48px}
 a{color:#d4af5a}nav{display:flex;align-items:center;gap:10px;margin-bottom:22px}nav img{width:34px;height:34px;border-radius:50%;border:1.5px solid #d4af5a}nav a{color:#ece6da;text-decoration:none;font-weight:700}nav span{color:#d4af5a}
 header{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;margin-bottom:8px}
@@ -49,8 +49,8 @@ h2{font-size:14px;color:#d4af5a;margin:24px 0 4px}p{margin:0 0 10px;white-space:
 blockquote{margin:22px 0 0;padding:12px 14px;border-left:3px solid #d4af5a;background:#15120d;font-style:italic;color:#e8ceaa}
 ol,ul{padding-left:26px}li{padding:4px 0;border-bottom:1px solid #2a241a}ul.tier{list-style:none;padding-left:0}
 .tr{display:inline-block;width:26px;text-align:center;margin-right:10px;border-radius:6px;background:#2a2213;color:#d4af5a;font-family:"Bebas Neue",Impact,sans-serif;font-size:18px}.tr.t-S{background:#d4af5a;color:#16120a}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.btns a{padding:8px 14px;border-radius:18px;border:1px solid #2a241a;text-decoration:none;color:#ece6da;font-size:14px;font-weight:600}.btns a.yt{background:#c4302b;border-color:#c4302b;color:#fff}.btns a.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#c13584;color:#fff}.btns a.tk{background:#000;border-color:#25f4ee;box-shadow:2px 2px 0 #fe2c55;color:#fff}.btns a.lib{border-color:#7d5f27;color:#d4af5a}
-footer{color:#9d9583;font-size:13px;margin-top:30px}"""
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.btns a{padding:8px 14px;border-radius:18px;border:1px solid #2a241a;text-decoration:none;color:#ece6da;font-size:14px;font-weight:600}.btns a.yt{background:#c4302b;border-color:#c4302b;color:#fff}.btns a.ig{background:linear-gradient(45deg,#c2500e,#d6213d 50%,#bc1888);border-color:#c13584;color:#fff}.btns a.tk{background:#000;border-color:#25f4ee;box-shadow:2px 2px 0 #fe2c55;color:#fff}.btns a.lib{border-color:#7d5f27;color:#d4af5a}
+footer{color:#9d9583;font-size:13px;margin-top:30px}@media(pointer:coarse){footer a{display:inline-block;padding:12px 4px}}"""
 
 GC = '<script data-goatcounter="https://critmancer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 

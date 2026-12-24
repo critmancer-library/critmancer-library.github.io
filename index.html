@@ -95,7 +95,7 @@ select.so{height:32px;font-size:13px;color:var(--ink);background:var(--panel);bo
 .card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3}
 .card .m{display:block;margin-top:2px;color:var(--soft);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .pf{white-space:normal}
-.card .h{display:block;margin-top:2px;color:var(--cream);font-size:12.5px;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .h{margin-top:2px;color:var(--cream);font-size:12.5px;line-height:1.4;font-style:italic;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sc{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;border:1.5px solid #4a4030;font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;color:var(--cream);line-height:1}
 .sc.top{background:var(--gold);border-color:var(--gold);color:#16120a}
 .sc.hi{border-color:var(--gold);color:var(--gold)}
@@ -119,7 +119,7 @@ select.so{height:32px;font-size:13px;color:var(--ink);background:var(--panel);bo
 .shelf button:hover img.cv{transform:translateY(-3px);border-color:var(--gold)}
 .shelf .badge{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:8px;background:#0b0a08d9;border:1px solid var(--gold);color:var(--gold);font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;line-height:1.2}
 .shelf .kind{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:8px;background:#0b0a08d9;color:var(--gold);font-size:11px;font-weight:700}
-.shelf b{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shelf b{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .shelf span{font-size:12px;color:var(--soft)}
 section[hidden]{display:none}
 @media(max-width:640px){.shelf{grid-auto-columns:calc((100% - 16px)/2.5)}}
@@ -203,7 +203,7 @@ footer a{color:var(--soft)}
 .wl a,.wl button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;cursor:pointer}
 .wl a:hover,.wl button:hover{border-color:var(--deep)}
 .wl .yt{background:#c4302b;border-color:#c4302b;color:#fff}
-.wl .ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#c13584;color:#fff}
+.wl .ig{background:linear-gradient(45deg,#c2500e,#d6213d 50%,#bc1888);border-color:#c13584;color:#fff}
 .wl .tk{background:#000;border-color:#25f4ee;color:#fff;box-shadow:2px 2px 0 #fe2c55}
 .wl .yt:hover,.wl .ig:hover,.wl .tk:hover{filter:brightness(1.12)}
 .wl .sh{color:var(--gold);border-color:var(--deep)}
@@ -214,16 +214,17 @@ footer a{color:var(--soft)}
 .df span{color:var(--soft);font-size:12.5px}
 #toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--gold);color:#16120a;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+@media(pointer:coarse){.chips button,select.so,.wl a,.wl button,.df button{height:40px;border-radius:20px}select.so{border-radius:10px}.ib{width:44px;height:44px;border-radius:22px}footer a{display:inline-block;padding:12px 6px}}
 #toast input{display:block;width:100%;margin-top:6px;padding:6px 8px;border:0;border-radius:6px;font-size:13px;color:#16120a;pointer-events:auto}
 </style>
 <div id="scrim"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
  <div class="dh"><div class="bg" id="dbg"></div><div id="dcv"></div><div><h3 id="dt"></h3><div class="m" id="dm"></div><div class="row"><div class="sc" id="ds"></div></div></div><button class="ib" id="dx" aria-label="Close">×</button></div>
  <div class="wl" id="wl"></div>
- <div id="dbody"></div>
+ <div id="dbody" tabindex="0" role="region" aria-labelledby="dt"></div>
  <div class="df"><button id="dp">Previous</button><span id="dn"></span><button id="dnx">Next</button></div>
-</aside>
+</div>
 
 <script>
 {
@@ -254,8 +255,27 @@ const cls=n=>n>=90?"sc top":n>=80?"sc hi":"sc";
 const fam=p=>/xbox/i.test(p)?"Xbox":/playstation/i.test(p)?"PlayStation":/nintendo|wii/i.test(p)?"Nintendo":/ios|android/i.test(p)?"Mobile":p;
 const fams=r=>[...new Set(r.p.map(fam))];
 const slug=s=>s.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’‘`]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const idx=s=>{const n=norm(s);return " "+n+" "+n.replace(/ /g,"")+" "};
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’‘`]/g,"").replace(/\b([a-z])\.(?=[a-z]\b)/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
+// Search text: the words, the same words with II/VII written as 2/7, and hyphenated words joined (co-op, coop)
+const ROM={ii:"2",iii:"3",iv:"4",v:"5",vi:"6",vii:"7",viii:"8",ix:"9",xi:"11",xii:"12",xiii:"13",xiv:"14",xv:"15",xvi:"16"};
+const arab=n=>n.split(" ").map(w=>ROM[w]||w).join(" ");
+const idx=s=>{const n=norm(s),j=(String(s).match(/\w+(?:[-,]\w+)+/g)||[]).map(x=>norm(x.replace(/[-,]/g,"")));return " "+n+" "+arab(n)+" "+j.join(" ")+" "};
+// Short names people type for a game: FF7 and FFVII, BG3, RDR2, GTA6, TLOU2, BOTW
+const EXTRA=[[/\bgta\b/,"grand theft auto"],[/chornobyl/,"chernobyl"],[/clair obscur/,"obscure"],[/playstation 5/,"ps5"],[/playstation 4/,"ps4"],[/playstation 3/,"ps3"]];
+const short=(names,more="")=>{
+ const out=new Set();
+ for(const x of names.flatMap(t=>[t.replace(/\(.*?\)/g," "),...(t.match(/\((.*?)\)/g)||[])]))for(const p of [x,...x.split(": ")]){
+  const n=norm(p).replace(/\bpart (?=\S)/g,"").split(" ").filter(Boolean);
+  for(const w of [n,n[0]==="the"?n.slice(1):n]){
+   if(w.length<2)continue;
+   const a=w.map(y=>/\d/.test(y)?y:ROM[y]||y[0]).join(""),b=w.map(y=>/\d/.test(y)||ROM[y]?y:y[0]).join("");
+   if(a.length>2||/\d/.test(a)){out.add(a);out.add(b)}
+   out.add(w.join(""));out.add(arab(w.join(" ")).replace(/ /g,""));
+  }
+ }
+ const all=norm(names.join(" ")+" "+more);for(const [re,x] of EXTRA)if(re.test(all))out.add(x);
+ return " "+[...out].join(" ")+" ";
+};
 const lname=t=>t.replace(/\s*\([^)]*\bPart \d+\)/gi,"").replace(/\s*[,—–-]\s*Part \d+$/i,"").trim();
 const stampCls=v=>!v?"pill":/play/i.test(v)?"pill s-play":/wait|sale/i.test(v)?"pill s-wait":"pill s-skip";
 const CATS=[["all","All"],["play","Games to play"],["boss","Bosses and fights"],["char","Characters"],["moments","Moments and places"],["music","Music"],["events","Awards and events"]];
@@ -264,6 +284,7 @@ const TABS={reviews:["Reviews","Every full review I've written. Scores are out o
 let R=[],LI=[],LG=[],plat="All",lcat="all",tab="reviews",RV=[],LV=[],cur=-1,nav=[],SR=null,pushed=false,opener=null;
 const PICKS=RECS.map(x=>({kind:"recommends",id:"rec-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,hook:x.h,sec:[["Why it got me",x.w],["Who it's for",x.f],["If this clicks, also try",x.a]].filter(s=>s[1])}));
 const VERDS=VERD.map(x=>({kind:"verdicts",id:"verdict-"+slug(x.g),t:x.g,d:x.d,c:x.c,col:x.col,yt:x.yt,ig:x.ig,tk:x.tk,hook:x.h,v:x.v,r:x.r,sec:[["Play it if",x.pi],["Skip it if",x.si],["The verdict",x.why]].filter(s=>s[1])}));
+for(const x of [...PICKS,...VERDS]){x._t=idx(x.t);x._a=short([x.t])}
 for(const p of PICKS)p._h=idx(p.t+" "+p.hook+" "+p.sec.map(s=>s[1]).join(" ")+" recommends pick");
 for(const v of VERDS)v._h=idx(v.t+" "+v.hook+" "+(v.v||"")+" "+v.sec.map(s=>s[1]).join(" ")+" verdict");
 const hay=r=>idx(r.t+" "+r.p.join(" ")+" "+fams(r).join(" ")+" "+r.sec.map(s=>s[1]).join(" ")+" "+(r.q?r.q.text+" "+r.q.by:""));
@@ -291,7 +312,7 @@ function groupLists(){
  for(const r of LI){const k=r.series||r.id;if(!m.has(k))m.set(k,[]);m.get(k).push(r)}
  LG=[...m.entries()].map(([k,ps])=>{ps.sort((a,b)=>(a.part||0)-(b.part||0));const f=ps[0],multi=ps.length>1;
   const g={kind:"lists",cv:[...new Set(ps.flatMap(p=>p.cv||[]))].slice(0,3),id:multi?"lists-"+k:f.id,t:multi?f.sname:lname(f.topic||f.t),hook:f.t,no:ps.map(p=>p.no).join(" + "),d:ps.map(p=>p.d).sort().pop(),cat:f.cat,o:f.o??99,parts:ps,items:ps.flatMap(p=>p.items),hm:ps.flatMap(p=>p.hm),pids:ps.map(p=>p.id)};
-  g._h=idx(g.t+" "+ps.map(p=>p.t+" "+(p.topic||"")).join(" ")+" "+g.items.join(" ")+" "+g.hm.join(" ")+" list");return g});
+  g._h=idx(g.t+" "+ps.map(p=>p.t+" "+(p.topic||"")).join(" ")+" "+g.items.join(" ")+" "+g.hm.join(" ")+" list");g._t=idx(g.t);g._a=short([g.t,...ps.map(p=>p.t),...g.items,...g.hm]);return g});
 }
 function drawLists(){
  const order=Object.fromEntries(CATS.map(([c],i)=>[c,i]));
@@ -306,11 +327,16 @@ $("verd").innerHTML=VERDS.map(verdCard).join("");
 
 // One search across every section
 function search(){
- const raw=$("q").value.trim(),ws=norm(raw).split(/\s+/).filter(Boolean);
+ const raw=$("q").value.trim(),ws=raw.split(/\s+/).map(norm).filter(Boolean);
  if(!ws.length){SR=null;show();return}
  if($("q").getBoundingClientRect().top<0)$("q").closest(".search").scrollIntoView({block:"start"});
- const hit=x=>ws.every(w=>x._h.includes(w)),tl=x=>ws.every(w=>norm(x.t).includes(w));
- const rank=a=>a.filter(hit).sort((x,y)=>(tl(y)-tl(x))||y.d.localeCompare(x.d));
+ // One or two letters match the start of a word, a single digit the whole number, longer words match anywhere
+ const has=(h,w)=>/ /.test(w)||w.length<3?h.includes(" "+w+(/^\d$/.test(w)?" ":"")):h.includes(w);
+ const nick=(x,w)=>w.length>1&&new RegExp(" "+w+(/\d/.test(w)||w.length>4?"":"[\\d ]")).test(x._a);
+ const m=(x,h,w)=>has(h,w)||(ROM[w]&&h.includes(" "+ROM[w]+" "))||nick(x,w);
+ const all=arab(ws.join(" "));
+ const pts=x=>ws.every(w=>m(x,x._t,w)&&(has(x._t,w)||x.kind!=="lists"))?3:x._h.includes(" "+all+" ")?2:ws.some(w=>nick(x,w))?1:0;
+ const rank=a=>a.filter(x=>ws.every(w=>m(x,x._h,w))).map(x=>[x,pts(x)]).sort((x,y)=>y[1]-x[1]||y[0].d.localeCompare(x[0].d)).map(x=>x[0]);
  SR={reviews:rank(R),lists:rank(LG),recommends:rank(PICKS),verdicts:rank(VERDS)};
  const n=SR.reviews.length+SR.lists.length+SR.recommends.length+SR.verdicts.length;
  $("scount").textContent=n?`${n} result${n>1?"s":""} for “${raw}”`:"";
@@ -351,7 +377,8 @@ function open(id,mode){
  const [r,kind]=find(id); if(!r)return false;
  const d=$("drawer"),was=d.classList.contains("on");
  if(!was)opener=document.activeElement;
- if(!SR&&kind!==tab)setTab(kind,false);
+ // A direct link shows its own section behind the panel; a click leaves the visitor where they were, so Back returns there
+ if(!SR&&kind!==tab&&!was&&mode==="replace"&&!(history.state&&history.state.panel))setTab(kind,false);
  const ds=$("ds");
  if(kind==="reviews"){ds.className=cls(r.s);ds.textContent=sc(r.s);$("dm").textContent=`${fd(r.d)} · ${r.p.join(", ")}`;
   $("dbody").innerHTML=secs(r)+(r.q?`<blockquote>“${esc(r.q.text)}”${r.q.by?`<cite>${esc(r.q.by)}</cite>`:""}</blockquote>`:"");}
@@ -407,7 +434,7 @@ function close(fromHistory){
 }
 const step=k=>{const r=nav[cur+k];if(r)open(r.id,"replace")};
 function route(){
- const h=decodeURIComponent(location.hash.slice(1));
+ let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
  if(TABS[h]){close(true);setTab(h,false);return}
  const [r]=find(h);
  if(r){open(h,"replace");return}
@@ -445,6 +472,10 @@ document.addEventListener("click",e=>{
 $("q").addEventListener("input",search); $("sort").addEventListener("change",drawReviews); $("lsort").addEventListener("change",drawLists);
 $("plats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;plat=b.dataset.p;for(const x of $("plats").children)x.setAttribute("aria-pressed",x===b);drawReviews()});
 $("lcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lcat=b.dataset.c;drawLists()});
+document.querySelector("nav.tabs").addEventListener("keydown",e=>{
+ const bs=[...e.currentTarget.children],i=bs.indexOf(document.activeElement),k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:bs.length-1}[e.key];
+ if(i<0||k===undefined)return;e.preventDefault();const b=bs[(k+bs.length)%bs.length];b.click();b.focus();
+});
 addEventListener("hashchange",route);
 
 $("c-recommends").textContent=PICKS.length; $("c-verdicts").textContent=VERDS.length;
@@ -455,7 +486,7 @@ stamp(); setTab(TABS[location.hash.slice(1)]?location.hash.slice(1):"reviews",fa
 const get=f=>fetch(f).then(x=>{if(!x.ok)throw 0;return x.json()});
 Promise.allSettled([get("reviews.json"),get("lists.json")]).then(([a,b])=>{
  if(a.status==="fulfilled"){
-  R=a.value.map(r=>({...r,kind:"reviews",_h:hay(r)}));
+  R=a.value.map(r=>({...r,kind:"reviews",_h:hay(r),_t:idx(r.t),_a:short([r.t],r.p.join(" "))}));
   drawPlats();
   $("shelf").innerHTML=R.filter(r=>r.s>=95).sort((x,y)=>y.d.localeCompare(x.d)).map(r=>`<button data-r="${esc(r.id)}">${img(r.c)}<span class="badge">${sc(r.s)}</span><b>${esc(r.t)}</b><span>${fm(r.d)}</span></button>`).join("");
   $("c-reviews").textContent=R.length; last.push(...R.map(r=>r.d)); drawReviews();
